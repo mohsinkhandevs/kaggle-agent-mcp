@@ -1,0 +1,14 @@
+.venv/
+.kaggle-train/
+.kaggle/
+jupyter-url.txt
+.env
+.env.*
+kaggle.json
+access_token
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaggle-training-mcp"
+dynamic = ["version"]
+description = "Use Kaggle resources, batch runs, and interactive notebooks from a local coding agent."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "kaggle==2.2.5",
+    "mcp==2.3.0",
+    "six==1.17.0",  # Imported by Kaggle CLI but missing from its declared dependencies.
+    "typing-extensions>=4.13",
+    "websockets==17.4",
+]
+
+[project.urls]
+Repository = "https://github.com/mohsinkhandevs/kaggle-agent-mcp"
+
+[project.scripts]
+kaggle-train = "kaggle_train.cli:main"
+kaggle-train-mcp = "kaggle_train.server:main"
+
+[tool.setuptools.packages.find]
+include = ["kaggle_train"]
+
+[tool.setuptools.dynamic]
+version = {attr = "kaggle_train.__version__"}
