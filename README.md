@@ -12,9 +12,19 @@ Private visibility and disabled remote internet are the defaults for batch jobs.
 
 ## Quick start
 
+### Let your agent set it up
+
+Paste this into Codex or another local coding agent that can install software and configure MCP servers.
+
+> Set up Kaggle Agent MCP from `https://github.com/mohsinkhandevs/kaggle-agent-mcp`. Follow its README to install it in a virtual environment and register `kaggle_training` with a local job workspace. Reuse my Kaggle login or run `kaggle auth login` and wait for me to approve it in the browser. Verify setup by reading Kaggle quota through the MCP without submitting a job.
+
+Approve the Kaggle sign-in in your browser if prompted. If your agent needs a new chat to load the server, open one and ask it to check Kaggle quota.
+
+### Install manually
+
 You need Python 3.11 or later, a Kaggle account, and a local checkout of this repository. Run these commands from the checkout.
 
-### Windows PowerShell
+#### Windows PowerShell
 
 ~~~powershell
 python -m venv .venv
@@ -22,7 +32,7 @@ python -m venv .venv
 .\.venv\Scripts\kaggle.exe kernels list --mine --page-size 5
 ~~~
 
-### macOS or Linux
+#### macOS or Linux
 
 ~~~bash
 python3 -m venv .venv
